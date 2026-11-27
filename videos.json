@@ -7,6 +7,18 @@
   },
   "videos": [
     {
+      "id": "rN4O5Gb9MlI",
+      "episode": 4,
+      "date": "2026-11-27",
+      "title": "3 AI Prompts That Save You an Hour Every Day",
+      "description": "Three copy-paste AI prompts for email, summaries and your daily plan that save time every day.",
+      "tags": [
+        "AI prompts",
+        "ChatGPT",
+        "Productivity"
+      ]
+    },
+    {
       "id": "LEDQ5zCTjXw",
       "title": "Write a Better AI Prompt in 4 Steps",
       "description": "Role, task, context, format. A simple 4-step framework that works in ChatGPT, Grok and Gemini.",
@@ -15,7 +27,8 @@
         "ChatGPT",
         "Grok",
         "Gemini"
-      ]
+      ],
+      "date": "2026-11-26"
     },
     {
       "id": "l03CkpYVRTI",
@@ -25,7 +38,8 @@
         "Productivity",
         "Summaries",
         "AI tools"
-      ]
+      ],
+      "date": "2026-11-26"
     }
   ]
 }
