@@ -8,7 +8,7 @@
   "videos": [
     {
       "id": "rN4O5Gb9MlI",
-      "episode": 4,
+      "episode": 3,
       "date": "2026-11-27",
       "title": "3 AI Prompts That Save You an Hour Every Day",
       "description": "Three copy-paste AI prompts for email, summaries and your daily plan that save time every day.",
@@ -28,7 +28,8 @@
         "Grok",
         "Gemini"
       ],
-      "date": "2026-11-26"
+      "date": "2026-11-26",
+      "episode": 2
     },
     {
       "id": "l03CkpYVRTI",
@@ -39,7 +40,8 @@
         "Summaries",
         "AI tools"
       ],
-      "date": "2026-11-26"
+      "date": "2026-11-26",
+      "episode": 1
     }
   ]
 }
