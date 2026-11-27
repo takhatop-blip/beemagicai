@@ -1,0 +1,31 @@
+{
+  "links": {
+    "youtube": "https://youtube.com/@beemagicai",
+    "tiktok": "https://www.tiktok.com/@beemagicai",
+    "instagram": "https://www.instagram.com/beemagicai/",
+    "facebook": "https://www.facebook.com/profile.php?id=61596978392010"
+  },
+  "videos": [
+    {
+      "id": "LEDQ5zCTjXw",
+      "title": "Write a Better AI Prompt in 4 Steps",
+      "description": "Role, task, context, format. A simple 4-step framework that works in ChatGPT, Grok and Gemini.",
+      "tags": [
+        "Prompting",
+        "ChatGPT",
+        "Grok",
+        "Gemini"
+      ]
+    },
+    {
+      "id": "l03CkpYVRTI",
+      "title": "Summarize Any Long Document with AI in Seconds",
+      "description": "Turn a long document into the key points in seconds and save hours of reading.",
+      "tags": [
+        "Productivity",
+        "Summaries",
+        "AI tools"
+      ]
+    }
+  ]
+}
