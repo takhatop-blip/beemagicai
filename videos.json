@@ -16,7 +16,8 @@
         "AI prompts",
         "ChatGPT",
         "Productivity"
-      ]
+      ],
+      "post": "blog/3-ai-prompts-save-an-hour-every-day.html"
     },
     {
       "id": "LEDQ5zCTjXw",
@@ -29,7 +30,8 @@
         "Gemini"
       ],
       "date": "2026-11-26",
-      "episode": 2
+      "episode": 2,
+      "post": "blog/write-better-ai-prompt-4-steps.html"
     },
     {
       "id": "l03CkpYVRTI",
@@ -41,7 +43,8 @@
         "AI tools"
       ],
       "date": "2026-11-26",
-      "episode": 1
+      "episode": 1,
+      "post": "blog/summarize-long-document-with-ai.html"
     }
   ]
 }
