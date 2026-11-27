@@ -102,7 +102,7 @@ fetch('videos.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   const list=document.getElementById('list');const vs=d.videos||[];
   document.getElementById('count').textContent=vs.length;
   const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  vs.forEach((v,i)=>{const n=vs.length-i;const el=document.createElement('div');el.className='v';
+  vs.forEach((v,i)=>{const n=v.episode||vs.length-i;const el=document.createElement('div');el.className='v';
     el.innerHTML='<div class="ratio"><iframe src="https://www.youtube.com/embed/'+esc(v.id)+'" title="'+esc(v.title)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="ep">Episode '+n+'</div><h3>'+esc(v.title)+'</h3><p>'+esc(v.description)+'</p><div class="chips">'+(v.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
     list.appendChild(el)});
   const s=document.createElement('div');s.className='v soon';s.innerHTML='<div><b style="color:var(--gold);font-size:22px">Next episode</b><p>Coming soon. Subscribe so you do not miss it.</p></div>';list.appendChild(s);
