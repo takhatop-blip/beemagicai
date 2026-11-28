@@ -7,6 +7,19 @@
   },
   "videos": [
     {
+      "id": "lT-YNEbP6Lc",
+      "episode": 4,
+      "date": "2026-11-28",
+      "title": "Nano Banana & MAGI-2: 2 AI Tools Everyone Is Talking About",
+      "description": "What Google Nano Banana and Sand AI MAGI-2 do, what they cost and where to try them, in 60 seconds.",
+      "tags": [
+        "Nano Banana",
+        "MAGI-2",
+        "AI tools"
+      ],
+      "post": "blog/nano-banana-and-magi-2-explained.html"
+    },
+    {
       "id": "rN4O5Gb9MlI",
       "episode": 3,
       "date": "2026-11-27",
