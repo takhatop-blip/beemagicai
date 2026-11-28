@@ -7,6 +7,19 @@
   },
   "videos": [
     {
+      "id": "63lbAhfByJI",
+      "episode": 5,
+      "date": "2026-11-28",
+      "title": "Muse: Meta's New AI Agent That Actually Does Things For You",
+      "description": "Meta Muse explained in 3 minutes: what the personal AI agent does, Sentinel approvals, pricing and the two catches.",
+      "tags": [
+        "Muse",
+        "Meta AI",
+        "AI agent"
+      ],
+      "post": "blog/meta-muse-ai-agent-explained.html"
+    },
+    {
       "id": "lT-YNEbP6Lc",
       "episode": 4,
       "date": "2026-11-28",
