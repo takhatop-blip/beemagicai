@@ -1,0 +1,16 @@
+@font-face{font-family:"BM Kufi";src:url(fonts/kufi-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"BM Kufi";src:url(fonts/kufi-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"BM Kufi";src:url(fonts/kufi-800.woff) format("woff");font-weight:800;font-display:swap}
+body{font-family:"BM Kufi",Inter,Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.95}
+h1,h2,h3,.tag,.eyebrow,.brand,.btn{letter-spacing:0!important;text-transform:none!important}
+h1{line-height:1.45;font-weight:800}h2{line-height:1.5}h3{line-height:1.6}
+.tag,.eyebrow{font-size:14px}
+.btn{margin:8px 0 8px 8px}.hero .btn,.cta .btn,#follow .btn,.soc .btn,#store .btn{margin:0}
+.lang{font-family:Inter,system-ui,sans-serif}
+.nr{display:flex;align-items:center;gap:12px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.v h3,.v p{direction:ltr;text-align:left}
+.card.en h3,.card.en p{direction:ltr;text-align:left}
+.stats b{font-family:Inter,system-ui,sans-serif}
+.crumb{font-size:15px}
+@media(max-width:760px){.nr .btn{padding:9px 14px}.nr{gap:8px}.brand{white-space:nowrap;font-size:16px}.brand img{width:32px;height:32px}.lang{padding:3px 10px;font-size:13px}}

@@ -20,3 +20,5 @@ h2{font-size:24px;margin:38px 0 6px;color:#ffd96b}
 .card h3{margin:2px 0 6px;font-size:20px}.card p{margin:0;color:#a9a7b3;font-size:15px}.card .tag{margin:0}
 footer{padding:40px 0;color:#a9a7b3;font-size:14px;text-align:center;border-top:1px solid #23232f;margin-top:50px}footer a:hover{color:#f5b82e}
 @media(max-width:700px){nav ul{display:none}}
+.lang{border:1px solid #3a3a4a;border-radius:999px;padding:4px 13px;font-size:14px;color:#a9a7b3;line-height:1.6;white-space:nowrap}.lang:hover{border-color:#f5b82e;color:#f5b82e}
+@media(max-width:700px){nav .wrap{gap:8px}.brand{white-space:nowrap;font-size:16px}.brand img{width:32px;height:32px}.lang{padding:3px 10px;font-size:13px}}
