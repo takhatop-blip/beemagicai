@@ -56,6 +56,11 @@ footer a{color:var(--gold);text-decoration:none}
 
   <label for="ti" style="margin-top:16px">عنوان الفيديو</label>
   <input id="ti" type="text" placeholder="اكتب العنوان اللي ناوي تنشره" autocomplete="off">
+
+  <label for="kw" style="margin-top:16px">الكلمة المفتاحية</label>
+  <input id="kw" type="text" placeholder="الكلمة اللي عايز تترتب عليها — مثال: التفكير الزائد" autocomplete="off">
+  <div class="hint">إنت اللي تكتبها — إحنا مش بنخمّن. سيبها فاضية لو مش عارف.</div>
+
   <button id="go">افحص العنوان</button>
   <div class="hint">مجاني · بدون تسجيل · مفيش بيانات بتتخزن عندنا</div>
 </div>
@@ -165,13 +170,15 @@ document.getElementById("go").addEventListener("click", function(){
       '</div>';
 
     render(html);
-    var kw=toks(ti).slice(0,2).join(" ")||ti;
+    var kwRaw=(document.getElementById("kw").value||"").trim();
+    var kw=kwRaw || toks(ti).slice(0,2).join(" ") || ti;
+    var kwNote=kwRaw?"" : '<div class="hint">دي أول كلمتين من عنوانك — لو عندك كلمة مفتاحية محددة، اكتبها فوق.</div>';
     var sugBox='<div class="card res"><h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2><div class="msg">بدور في اقتراحات يوتيوب…</div></div>';
     document.getElementById("out").insertAdjacentHTML("beforeend", sugBox);
     suggest(kw, function(list){
       var box=document.getElementById("out").lastElementChild;
       if(!box) return;
-      if(!list){ box.innerHTML='<h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2><div class="msg">الاقتراحات مش متاحة دلوقتي — جرّب بعد شوية.</div>'; return; }
+      if(!list){ box.innerHTML='<h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2><div class="msg">الاقتراحات مش متاحة دلوقتي — جرّب بعد شوية.</div>'+kwNote; return; }
       var found=list.some(function(x){ return norm(x[0]).indexOf(norm(kw))>=0; });
       var h='<h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2>';
       h+='<div class="big '+(found?'ok':'no')+'">'+(found?'أيوه':'مش ظاهرة')+'</div>';
@@ -181,7 +188,7 @@ document.getElementById("go").addEventListener("click", function(){
           return '<span class="chip'+(hit?' hit':'')+'">'+esc(x[0])+'</span>';
         }).join("")+'</div>';
       }
-      h+='<div class="hint">الاقتراحات مش مقياس حجم بحث — بس بتقول إن الناس بتدوّر على الصيغة دي.</div>';
+      h+='<div class="hint">الاقتراحات مش مقياس حجم بحث — بس بتقول إن الناس بتدوّر على الصيغة دي.</div>'+kwNote;
       box.innerHTML=h;
     });
     btn.disabled=false; btn.textContent="افحص عنوان تاني";
