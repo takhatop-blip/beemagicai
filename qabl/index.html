@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قبل ما تنشر — افحص عنوان فيديوك</title>
+<meta name="description" content="أداة مجانية: تحط عنوان فيديو واسم قناتك، وترد عليك بأقرب عناوينك السابقة، وهل فيه رقم، وهل الكلمة موجودة في اقتراحات البحث.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://takhatop-blip.github.io/beemagicai/qabl/">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b35;--txt:#eceff4;--dim:#98a2b3;--gold:#f5b82e;--ok:#39b980;--warn:#e8663d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header h1{font-size:1.7rem;margin:0 0 6px}
+header p{color:var(--dim);margin:0 0 26px;font-size:.98rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:6px}
+input[type=text]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0f14;color:var(--txt);font-size:1rem;font-family:inherit}
+input[type=text]:focus{outline:none;border-color:var(--gold)}
+button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold);color:#1a1206;font-size:1.02rem;font-weight:700;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.55;cursor:default}
+.hint{color:var(--dim);font-size:.82rem;margin-top:8px}
+.res h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.res h2 .n{background:#222833;color:var(--gold);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:.82rem}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.row:last-child{border-bottom:0}
+.row .t{flex:1}
+.row .d{color:var(--dim);font-size:.8rem;white-space:nowrap}
+.bar{height:4px;background:#222833;border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.big{font-size:1.25rem;font-weight:700}
+.ok{color:var(--ok)}.no{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{background:#222833;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.85rem}
+.chip.hit{border-color:var(--gold);color:var(--gold)}
+.msg{padding:12px;border-radius:10px;background:#1d222c;color:var(--dim);font-size:.92rem}
+.err{border-color:var(--warn)}
+footer{color:var(--dim);font-size:.8rem;text-align:center;margin-top:26px;line-height:1.9}
+footer a{color:var(--gold);text-decoration:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #3a4150;border-top-color:var(--gold);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-left:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>قبل ما تنشر</h1>
+  <p>حط عنوان الفيديو واسم قناتك. الأداة تعرض عليك الحقائق — والقرار قرارك.</p>
+</header>
+
+<div class="card">
+  <label for="ch">قناتك (الرابط أو @الاسم)</label>
+  <input id="ch" type="text" placeholder="@beemagicaiarabi" autocomplete="off" spellcheck="false">
+  <div class="hint">مثال: @beemagicaiarabi — أو رابط القناة كامل.</div>
+
+  <label for="ti" style="margin-top:16px">عنوان الفيديو</label>
+  <input id="ti" type="text" placeholder="اكتب العنوان اللي ناوي تنشره" autocomplete="off">
+  <button id="go">افحص العنوان</button>
+  <div class="hint">مجاني · بدون تسجيل · مفيش بيانات بتتخزن عندنا</div>
+</div>
+
+<div id="out"></div>
+
+<footer>
+  <a href="https://takhatop-blip.github.io/beemagicai/">Bee Magic AI</a> · صُنعت لتوفير وقت صنّاع المحتوى العرب
+</footer>
+</div>
+
+<script>
+var STOP = ("من في على إلى عن مع هذا هذه ذلك التي الذي اللي و يا كيف ازاي إزاي ليه ليش ولا أو ثم قد كل بعد قبل بين حتى لو إن ان أن ما لا هو هي هم انا أنا انت أنت الى علي وهو وهي كمان برضه برضو جدا جدًا بس مش لسه كده كدا ده دي").split(/\s+/);
+function norm(s){
+  return (s||"")
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/[^\u0621-\u064Aa-zA-Z0-9\s]/g," ")
+    .replace(/\s+/g," ").trim().toLowerCase();
+}
+function toks(s){ return norm(s).split(" ").filter(function(w){return w && w.length>1 && STOP.indexOf(w)<0;}); }
+function jac(a,b){
+  var A={},B={},i,inter=0,uni={};
+  for(i=0;i<a.length;i++)A[a[i]]=1; for(i=0;i<b.length;i++)B[b[i]]=1;
+  for(var k in A){uni[k]=1; if(B[k])inter++;}
+  for(var k2 in B)uni[k2]=1;
+  var u=Object.keys(uni).length; return u? inter/u : 0;
+}
+function bigrams(a){
+  var g={},i; for(i=0;i<a.length-1;i++){g[a[i]+" "+a[i+1]]=1;} return Object.keys(g);
+}
+function bg(a,b){
+  var A=bigrams(a),B=bigrams(b); if(!A.length||!B.length)return 0;
+  var Bs={},i,c=0; for(i=0;i<B.length;i++)Bs[B[i]]=1;
+  for(i=0;i<A.length;i++) if(Bs[A[i]])c++;
+  return c/Math.max(A.length,B.length);
+}
+function score(a,b){ return 0.6*jac(a,b)+0.4*bg(a,b); }
+function arDate(d){
+  try{ return new Date(d).toLocaleDateString("ar-EG",{day:"numeric",month:"short"}); }catch(e){ return ""; }
+}
+function hasNum(s){ return /[0-9\u0660-\u0669]/.test(s); }
+function nums(s){ var m=(s||"").match(/[0-9\u0660-\u0669]+/g); return m?m.slice(0,6):[]; }
+function esc(s){ return (s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+function rssUrl(ch){
+  var v=(ch||"").trim();
+  if(!v) return "";
+  if(/^UC[\w-]{20,}$/.test(v)) return "https://www.youtube.com/feeds/videos.xml?channel_id="+v;
+  v=v.replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/^m\./,"");
+  if(v.indexOf("youtube.com")<0) v = "youtube.com/"+ (v.charAt(0)==="@"? v : "@"+v);
+  return "https://"+v;
+}
+function cacheGet(k){
+  try{ var r=localStorage.getItem("qmt:"+k); if(!r) return null; var o=JSON.parse(r);
+    if(Date.now()-o.t > 3600000) return null; return o.v; }catch(e){ return null; }
+}
+function cacheSet(k,v){ try{ localStorage.setItem("qmt:"+k, JSON.stringify({t:Date.now(),v:v})); }catch(e){} }
+
+function suggest(q, cb){
+  var done=false, s=document.createElement("script");
+  window.google = window.google || {};
+  window.google.ac = window.google.ac || {};
+  window.google.ac.h = function(d){ done=true; cb((d&&d[1])||[]); if(s.parentNode) s.parentNode.removeChild(s); };
+  s.src="https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=ar&q="+encodeURIComponent(q);
+  s.onerror=function(){ if(!done){ cb(null); if(s.parentNode) s.parentNode.removeChild(s);} };
+  document.body.appendChild(s);
+  setTimeout(function(){ if(!done){ cb(null); if(s.parentNode) s.parentNode.removeChild(s);} }, 6000);
+}
+
+function render(html){ document.getElementById("out").innerHTML=html; }
+function errBox(msg){ render('<div class="card res"><div class="msg err">'+esc(msg)+'</div></div>'); }
+
+document.getElementById("go").addEventListener("click", function(){
+  var ch=document.getElementById("ch").value.trim();
+  var ti=document.getElementById("ti").value.trim();
+  if(!ch){ errBox("اكتب اسم قناتك الأول."); return; }
+  if(!ti){ errBox("اكتب العنوان اللي ناوي تنشره."); return; }
+  var btn=this; btn.disabled=true; btn.innerHTML='بيفحص<span class="spin"></span>';
+  render('<div class="card res"><div class="msg">بجيب آخر فيديوهات قناتك…</div></div>');
+
+  var key=rssUrl(ch);
+  var cached=cacheGet(key);
+  function withItems(items, feedTitle){
+    var now=Date.now(), cutoff=now-30*86400000;
+    var recent=items.filter(function(it){ var t=new Date(it.pubDate||it.pubDate).getTime(); return !t || t>=cutoff; });
+    if(!recent.length) recent=items.slice(0,15);
+    var tT=toks(ti);
+    var scored=recent.map(function(it){
+      return {title:it.title, link:it.link, date:it.pubDate, s:score(tT,toks(it.title))};
+    }).sort(function(a,b){return b.s-a.s;}).slice(0,3);
+
+    var html='';
+    html+='<div class="card res"><h2><span class="n">١</span> أقرب عناوينك في آخر ٣٠ يوم'+(feedTitle?' — '+esc(feedTitle):'')+'</h2>';
+    if(!scored.length){ html+='<div class="msg">مفيش فيديوهات حديثة ظاهرة على القناة دي.</div>'; }
+    else scored.forEach(function(o){
+      html+='<div class="row"><div class="t"><a href="'+esc(o.link)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+esc(o.title)+'</a>'+
+            '<div class="bar"><i style="width:'+Math.round(Math.min(1,o.s)*100)+'%"></i></div></div>'+
+            '<div class="d">'+esc(arDate(o.date))+'</div></div>';
+    });
+    html+='<div class="hint">ده تشابه نصي بس — مفيش حكم. إنت اللي تعرف لو الفكرة اتكررت.</div></div>';
+
+    var n=hasNum(ti);
+    html+='<div class="card res"><h2><span class="n">٢</span> فيه رقم في العنوان؟</h2>'+
+      '<div class="big '+(n?'ok':'no')+'">'+(n?'أيوه':'لأ')+'</div>'+
+      (n?'<div class="chips">'+nums(ti).map(function(x){return '<span class="chip hit">'+esc(x)+'</span>';}).join("")+'</div>':'<div class="hint">الأرقام بتحدد وعدًا واضحًا — جرّب تضيف رقم أو مدة.</div>')+
+      '</div>';
+
+    render(html);
+    var kw=toks(ti).slice(0,2).join(" ")||ti;
+    var sugBox='<div class="card res"><h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2><div class="msg">بدور في اقتراحات يوتيوب…</div></div>';
+    document.getElementById("out").insertAdjacentHTML("beforeend", sugBox);
+    suggest(kw, function(list){
+      var box=document.getElementById("out").lastElementChild;
+      if(!box) return;
+      if(!list){ box.innerHTML='<h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2><div class="msg">الاقتراحات مش متاحة دلوقتي — جرّب بعد شوية.</div>'; return; }
+      var found=list.some(function(x){ return norm(x[0]).indexOf(norm(kw))>=0; });
+      var h='<h2><span class="n">٣</span> «'+esc(kw)+'» في اقتراحات البحث؟</h2>';
+      h+='<div class="big '+(found?'ok':'no')+'">'+(found?'أيوه':'مش ظاهرة')+'</div>';
+      if(list.length){
+        h+='<div class="chips">'+list.slice(0,6).map(function(x){
+          var hit=norm(x[0]).indexOf(norm(kw))>=0;
+          return '<span class="chip'+(hit?' hit':'')+'">'+esc(x[0])+'</span>';
+        }).join("")+'</div>';
+      }
+      h+='<div class="hint">الاقتراحات مش مقياس حجم بحث — بس بتقول إن الناس بتدوّر على الصيغة دي.</div>';
+      box.innerHTML=h;
+    });
+    btn.disabled=false; btn.textContent="افحص عنوان تاني";
+  }
+
+  if(cached){ withItems(cached.items, cached.title); return; }
+
+  fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(key))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d || d.status!=="ok" || !d.items || !d.items.length){
+        btn.disabled=false; btn.textContent="افحص العنوان";
+        errBox("مش قادر أجيب فيديوهات القناة دي. راجع اسم القناة — أو جرّب بعد ساعة.");
+        return;
+      }
+      cacheSet(key,{items:d.items,title:(d.feed||{}).title||""});
+      withItems(d.items,(d.feed||{}).title||"");
+    })
+    .catch(function(){
+      btn.disabled=false; btn.textContent="افحص العنوان";
+      errBox("الخدمة مش متاحة دلوقتي — جرّب بعد ساعة. (مفيش حاجة اتخزنت)");
+    });
+});
+</script>
+</body>
+</html>
